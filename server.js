@@ -9,7 +9,7 @@ let tasks = [];
 
 // Get all tasks
 app.get("/tasks", (req, res) => {
-    res.json(tasks);
+    res.json(tasks.filter(task => task.title.includes("work")));
 });
 
 // Add a task
