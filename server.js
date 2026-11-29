@@ -9,7 +9,23 @@ let tasks = [];
 
 // Get all tasks
 app.get("/tasks", (req, res) => {
-    res.json(tasks.filter(task => task.completed === false));
+    const { search, completed } = req.query;
+
+    let result = tasks;
+
+    if (search) {
+        result = result.filter(task =>
+            task.title.includes(search)
+        );
+    }
+
+    if (completed !== undefined) {
+        result = result.filter(task =>
+            task.completed === (completed === "true")
+        );
+    }
+
+    res.json(result);
 });
 
 // Add a task
